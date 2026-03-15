@@ -1,19 +1,17 @@
 package com.challenge.api.controller;
 
-import com.challenge.api.service.EmployeeServiceImpl;
 import com.challenge.api.model.Employee;
-
+import com.challenge.api.service.EmployeeServiceImpl;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-
 
 /**
  * Fill in the missing aspects of this Spring Web REST Controller. Don't forget to add a Service layer.
@@ -40,7 +38,7 @@ public class EmployeeController {
     @GetMapping("/{uuid}")
     public Employee getEmployeeByUuid(@PathVariable UUID uuid) {
         EmployeeServiceImpl employeeService = new EmployeeServiceImpl();
-        if(employeeService.getEmployeeByUuid(uuid) == null) {
+        if (employeeService.getEmployeeByUuid(uuid) == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
         return employeeService.getEmployeeByUuid(uuid);

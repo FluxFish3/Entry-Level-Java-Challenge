@@ -1,22 +1,21 @@
 package com.challenge.api.service;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.UUID;
-import java.time.Instant;
 
 import com.challenge.api.model.Employee;
 import com.challenge.api.model.EmployeeImpl;
-import com.challenge.api.service.EmployeeService;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 
 public class EmployeeServiceImpl implements EmployeeService {
     List<Employee> employees = new ArrayList<>();
 
     @Override
     public List<Employee> getAllEmployees() {
-        //This deletes employees added from CreateEmployee, but this is just mock data
+        // This deletes employees added from CreateEmployee, but this is just mock data
         employees.clear();
 
-        //Create a few mock Employees and add them to the list.
+        // Create a few mock Employees and add them to the list.
         EmployeeImpl employee1 = new EmployeeImpl();
         employee1.setUuid(UUID.randomUUID());
         employee1.setFirstName("Michael");
@@ -54,13 +53,13 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public Employee getEmployeeByUuid(UUID uuid) {
-        for(int i = 0; i < employees.size(); i++) {
-            if(employees.get(i).getUuid().equals(uuid)) {
+        for (int i = 0; i < employees.size(); i++) {
+            if (employees.get(i).getUuid().equals(uuid)) {
                 return employees.get(i);
             }
         }
 
-        return null; //Employee with given UUID not found.
+        return null; // Employee with given UUID not found.
     }
 
     @Override
@@ -75,9 +74,8 @@ public class EmployeeServiceImpl implements EmployeeService {
         example_employee.setJobTitle("Professor");
         example_employee.setEmail("example_email@gmail.com");
         example_employee.setContractHireDate(Instant.parse("2004-01-12T06:17:03Z"));
-       
-        employees.add(example_employee); //Add the new Employee to the list of Employees.
+
+        employees.add(example_employee); // Add the new Employee to the list of Employees.
         return example_employee;
     }
-
 }

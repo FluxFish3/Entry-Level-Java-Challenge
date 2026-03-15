@@ -1,8 +1,9 @@
 package com.challenge.api.model;
-import java.util.UUID;
-import java.time.Instant;
 
-public class EmployeeImpl implements Employee{
+import java.time.Instant;
+import java.util.UUID;
+
+public class EmployeeImpl implements Employee {
     private UUID uuid;
     private String firstName;
     private String lastName;
@@ -82,7 +83,7 @@ public class EmployeeImpl implements Employee{
 
     @Override
     public void setJobTitle(String jobTitle_) {
-        jobTitle = jobTitle_; 
+        jobTitle = jobTitle_;
     }
 
     @Override
@@ -95,23 +96,23 @@ public class EmployeeImpl implements Employee{
         email = email_;
     }
 
-   @Override
-   public Instant getContractHireDate() {
-       return contractHireDate;
-   }
+    @Override
+    public Instant getContractHireDate() {
+        return contractHireDate;
+    }
 
-   @Override
-   public void setContractHireDate(Instant date_) {
-       contractHireDate = date_;
-   }
+    @Override
+    public void setContractHireDate(Instant date_) {
+        contractHireDate = date_;
+    }
 
-   @Override
-   public Instant getContractTerminationDate() {
-       return contractTerminationDate;
-   }
+    @Override
+    public Instant getContractTerminationDate() {
+        return contractTerminationDate;
+    }
 
-   @Override
-   public void setContractTerminationDate(Instant date_) {
-       contractTerminationDate = date_;
-   }
+    @Override
+    public void setContractTerminationDate(Instant date_) {
+        contractTerminationDate = date_;
+    }
 }
